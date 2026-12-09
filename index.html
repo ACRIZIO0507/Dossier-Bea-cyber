@@ -12,12 +12,12 @@
 </head>
 
 <body>
-  <nav>
+  <nav aria-label="Navegação principal">
     <div class="wrap">
       <a class="logo" href="#hero">&gt;_ beatriz</a>
-      <div class="links"><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#lab">Segurança</a><a
+      <div class="links"><a href="#about">Sobre</a><a href="#projetos">Projetos</a><a href="#lab">Segurança</a><a
           href="#stack">Stack</a><a href="#jornada">Jornada</a><a href="#contato">Contato</a></div>
-      <button id="th" aria-label="Alternar tema" title="Alternar tema claro/escuro">
+      <button id="th" type="button" aria-label="Alternar tema" title="Alternar tema claro/escuro">
   <span class="theme-icon" aria-hidden="true">🌙</span>
 </button>
     </div>
@@ -35,9 +35,9 @@
       </div>
       <div class="stage" aria-hidden="false">
         <span class="sh s1"></span><span class="sh s2"></span><span class="sh s3"></span>
-       `<span class="chipf c1">🔒</span><span class="chipf c2">&lt;/&gt;</span>`
+        <span class="chipf c1">🔒</span><span class="chipf c2">&lt;/&gt;</span>
         <img class="mascot"
-          alt="Personagem de cabelo cacheado, camiseta roxa com estrela, segurando um controle de videogame"
+          alt="Mascote da Beatriz: personagem de cabelo cacheado, camiseta roxa com estrela, segurando um controle de videogame"
           width="322" height="520" src="assets/mascote.png">
       </div>
     </div>
@@ -48,20 +48,18 @@
       <p class="lab">/* um pouco sobre mim */</p>
       <h2 class="glitch" data-text="Quem está por trás do código.">Quem está por trás do código.
       </h2>
-      <p data-i18n ="about.p1">
+      <p data-i18n="about.p1">
         Sou 
         <strong>Beatriz</strong>
-        , tenho 20 anos e estou em formação na areá de "
-        <strong>Segurança da Informação</strong>
-        , estou construindo minha trajetória na área
-        de tecnologia. 
+        , tenho 20 anos e estou em formação na área de
+        <strong>Segurança da Informação</strong>, construindo minha trajetória na tecnologia. 
         </p>
-      <p data-i18n=""about.p2>
+      <p data-i18n="about.p2">
         Tenho interesse em <strong>cibersegurança, redes, sistemas, dados e desenvolvimento</strong>
         , e gosto de aprender colocando os
         conhecimentos em prática através de projetos e laboratórios.
       </p>
-      <p data--i18="about.p3">
+      <p data-i18n="about.p3">
         Ao longo da formação, <strong>venho explorando</strong> Linux, Python, SQL, Git, Wireshark e Nmap, além dos fundamentos de redes
         e segurança da informação.
       </p>
@@ -72,8 +70,8 @@
       <div class="stats">
         <div class="stat"><b>6</b><span>projetos documentados</span> </div>
         <div class="stat"><b>3</b><span>em andamento</span></div>
-        <div v class="stat"><b>3</b><span>projetos acadêmicos</span></div>
-        <div v class="stat"><b>4</b><span>áreas de estudo</span></div>
+        <div class="stat"><b>3</b><span>projetos acadêmicos</span></div>
+        <div class="stat"><b>4</b><span>áreas de estudo</span></div>
       </div>
     </div>
   </section>
@@ -101,7 +99,7 @@
             <li>DNS, TCP, UDP, ARP, IP, portas e serviços.</li>
             <li>TCP Three-Way Handshake (SYN, SYN/ACK, ACK).</li>
             <li>Evidências e prints das análises.</li>
-          </ul><a href="#">Ver no GitHub ↗</a>
+          </ul><a href="https://github.com/ACRIZIO0507" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
         </article>
         <article class="card" data-c="codigo">
           <div class="t">CÓDIGO<i>EM CONSTRUÇÃO</i></div>
@@ -110,7 +108,7 @@
             <li>Estudos, laboratórios e projetos de TI organizados.</li>
             <li>Documentação, códigos e evidências.</li>
             <li>Segurança, Redes, Sistemas, Dados e programação.</li>
-          </ul><a href="#">Ver no GitHub ↗</a>
+          </ul><a href="https://github.com/ACRIZIO0507" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
         </article>
         <article class="card" data-c="codigo">
           <div class="t">CRIPTOGRAFIA<i>EM DESENVOLVIMENTO</i></div>
@@ -119,7 +117,7 @@
             <li>Desenvolvido em Java.</li>
             <li>Código Cript-Descript-Main.java.</li>
             <li>Ligado aos estudos de Criptografia e Certificação Digital.</li>
-          </ul><a href="#">Ver no GitHub ↗</a>
+          </ul><a href="https://github.com/ACRIZIO0507" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
         </article>
         <article class="card" data-c="gov">
           <div class="t">GOVERNANÇA<i>ACADÊMICO</i></div>
@@ -161,19 +159,16 @@
       <p>Meu interesse passa por computação em nuvem, redes e infraestrutura: TCP/IP, DNS, DHCP, VLANs, firewall e VPN.
         Venho colocando esses conceitos em prática, junto com análise de tráfego e reconhecimento de ativos usando
         Wireshark e Nmap, em ambientes Linux.</p>
-  
-      
-      <!-- TERMINAL WHOAMI -->
-        
-      <div class="terminal">
-        <div class="term-linha"></div>
-          <div class="term-linha"></div>
-            <div class="term-linha"></div>
-              <div class="term-linha"></div>
-                <div class="term-linha"></div>
-                  <div class="term-linha"></div>
-                  </div>
-
+      <div class="term">
+        <div class="d"><i></i><i></i><i></i></div>
+        <div><span class="p">beatriz@lab:~$</span> whoami</div>
+        <div class="o">estudante de segurança da informação</div>
+        <div><span class="p">beatriz@lab:~$</span> cat foco.txt</div>
+        <div class="o">redes, sistemas, dados e cibersegurança</div>
+        <div><span class="p">beatriz@lab:~$</span> ls ferramentas/</div>
+        <div class="o">linux wireshark nmap git python sql</div>
+        <div><span class="p">beatriz@lab:~$</span> _</div>
+      </div>
       <div class="two">
         <div>
           <h3>FERRAMENTAS E TECNOLOGIAS</h3>
@@ -288,78 +283,11 @@
     <div class="wrap">
       <p class="lab">/* contato */</p>
       <h2 class="glitch" data-text="Vamos conversar?">Vamos conversar?</h2>
-      <p>Tem um projeto em mente ou quer bater um papo sobre tecnologia e segurança? 
-        Aberta a estagios, Me manda uma mensagem, respondo o mais breve possível.</p>
-      <a class="ct" href="mailto:beatrizpereira0506@gmail.com">
-  ✉ beatrizpereira0506@gmail.com
-</a>
-<a class="ct" href="https://github.com/ACRIZIO0507" target="_blank" rel="noopener noreferrer">
-  github.com/ACRIZIO0507
-</a>
-<a class="ct" href="https://www.linkedin.com/in/bea-acrizio07" target="_blank" rel="noopener noreferrer">
-  linkedin.com/in/bea-acrizio07
-</a>
-       <form id="contactForm" class="contact-fade">
-
-  <div class="field">
-    <label for="name" data-i18n="contact.name">Nome</label>
-    <input
-      type="text"
-      id="name"
-      name="name"
-      placeholder="Seu nome"
-      required
-      data-i18n-placeholder="contact.namePh"
-    >
-  </div>
-
-  <div class="field">
-    <label for="email" data-i18n="contact.email">E-mail</label>
-    <input
-      type="email"
-      id="email"
-      name="email"
-      placeholder="seu@email.com"
-      required
-      data-i18n-placeholder="contact.emailPh"
-    >
-  </div>
-
-  <div class="field">
-    <label for="subject" data-i18n="contact.subject">Assunto</label>
-    <input
-      type="text"
-      id="subject"
-      name="subject"
-      placeholder="Assunto"
-      required
-      data-i18n-placeholder="contact.subjectPh"
-    >
-  </div>
-
-  <div class="field">
-    <label for="message" data-i18n="contact.message">Mensagem</label>
-    <textarea
-      id="message"
-      name="message"
-      placeholder="Sua mensagem..."
-      required
-      data-i18n-placeholder="contact.messagePh"
-    ></textarea>
-  </div>
-
-  <button
-    type="submit"
-    class="btn fill contact-submit"
-    data-i18n="contact.send"
-  >
-    ENVIAR MENSAGEM
-  </button>
-
-  <p id="formStatus" class="form-status" aria-live="polite"></p>
-
-</form>
-       </div>
+      <p>Aberto a estágio, vagas júnior e troca de ideias sobre segurança.</p>
+      <span class="ct">✉ Adicione seu e-mail de contato</span>
+      <a class="ct" href="https://github.com/ACRIZIO0507" target="_blank" rel="noopener noreferrer">◐ github.com/ACRIZIO0507</a>
+      <a class="ct" href="https://www.linkedin.com/in/bea-acrizio/" target="_blank" rel="noopener noreferrer">◑ linkedin.com/in/bea-acrizio</a>
+    </div>
   </section>
 
   <footer>

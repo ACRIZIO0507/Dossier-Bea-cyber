@@ -1,302 +1,551 @@
+<!-- Informa ao navegador que estamos utilizando HTML5 -->
 <!DOCTYPE html>
+
+<!--
+    Define o idioma inicial do site.
+    O JavaScript poderá alterar esse idioma posteriormente.
+-->
 <html lang="pt-BR">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Bea & Cyber</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+
+    <!-- Permite utilizar acentos e caracteres especiais -->
+    <meta charset="UTF-8">
+
+    <!-- essa regra bloqueia fontes, scripts e imagens de outros sites.
+      -->>
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'">
+
+    <!-- Adapta o site aos diferentes tamanhos de tela -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Título apresentado na aba do navegador -->
+    <title data-traducao="titulo">Beatriz Acrizio | Portfólio</title>
+
+    <!--
+        CONEXÃO COM O CSS
+        Importa o arquivo responsável pela aparência.
+    -->
+    <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
-  <nav aria-label="Navegação principal">
-    <div class="wrap">
-      <a class="logo" href="#hero">&gt;_ beatriz</a>
-      <div class="links"><a href="#about">Sobre</a><a href="#projetos">Projetos</a><a href="#lab">Segurança</a><a
-          href="#stack">Stack</a><a href="#jornada">Jornada</a><a href="#contato">Contato</a></div>
-      <button id="th" type="button" aria-label="Alternar tema" title="Alternar tema claro/escuro">
-  <span class="theme-icon" aria-hidden="true">🌙</span>
-</button>
-    </div>
-  </nav>
 
-  <header class="hero" id="hero">
-    <div class="wrap">
-      <div>
-        <span class="badge">CIBERSEGURANÇA • REDES • SISTEMAS</span>
-        <h1 class="glitch" data-text="Estudante de Segurança da Informação">Estudante de <em>Segurança da
-            Informação</em></h1>
-        <p>Estudante de Segurança da Informação, explorando tecnologia por meio de projetos, laboratórios e estudos
-          práticos em redes, sistemas, programação e segurança.</p>
-        <a class="btn b1" href="#projetos">Ver projetos →</a><a class="btn b2" href="#contato">Contato</a>
-      </div>
-      <div class="stage" aria-hidden="false">
-        <span class="sh s1"></span><span class="sh s2"></span><span class="sh s3"></span>
-        <span class="chipf c1">🔒</span><span class="chipf c2">&lt;/&gt;</span>
-        <img class="mascot"
-          alt="Mascote da Beatriz: personagem de cabelo cacheado, camiseta roxa com estrela, segurando um controle de videogame"
-          width="322" height="520" src="assets/mascote.png">
-      </div>
-    </div>
-  </header>
+    <!-- ==========================================
+         1. CABEÇALHO
+         ========================================== -->
 
-  <section id="about">
-    <div class="wrap">
-      <p class="lab">/* um pouco sobre mim */</p>
-      <h2 class="glitch" data-text="Quem está por trás do código.">Quem está por trás do código.
-      </h2>
-      <p data-i18n="about.p1">
-        Sou 
-        <strong>Beatriz</strong>
-        , tenho 20 anos e estou em formação na área de
-        <strong>Segurança da Informação</strong>, construindo minha trajetória na tecnologia. 
+    <header>
+
+        <!-- Área de navegação do site -->
+        <nav>
+
+            <!--
+                Logo do portfólio.
+                O span permite alterar apenas a cor do ponto.
+            -->
+            <h2>Cyber<span>.</span></h2>
+
+            <!-- Lista de links do menu -->
+            <ul>
+
+                <!--
+                    href conecta o link ao id de uma seção.
+                    data-traducao conecta o texto ao JavaScript.
+                -->
+
+                <li>
+                    <a href="#inicio" data-traducao="inicio">
+                        Início
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#sobre" data-traducao="sobre">
+                        Sobre
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#habilidades" data-traducao="habilidades">Habilidades</a>
+                </li>
+
+                <li>
+                    <a href="#trajetoria" data-traducao="trajetoria">Trajetória</a>
+                </li>
+
+                <li>
+                    <a href="#projetos" data-traducao="projetos">
+                        Projetos
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#contato" data-traducao="contato">
+                        Contato
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <!-- ==========================================
+                 1.1 CONTROLES DE IDIOMA E TEMA
+                 ========================================== -->
+
+            <!--
+                Agrupa os dois controles.
+                Conectado ao .controles no CSS.
+            -->
+            <div class="controles">
+
+                <!--
+                    SELETOR DE IDIOMAS
+
+                    id="idioma" conecta ao JavaScript.
+                    value representa o código de cada idioma.
+                -->
+
+                <select id="idioma"
+                        aria-label="Selecionar idioma">
+
+                    <option value="pt-BR">Português</option>
+
+                    <option value="en">English</option>
+
+                    <option value="es">Español</option>
+
+                </select>
+
+
+                <!--
+                    BOTÃO DE ALTERAÇÃO DE TEMA
+
+                    id="botao-tema" conecta ao CSS e JavaScript.
+                    aria-label auxilia os leitores de tela.
+                -->
+
+                <button type="button"
+                        id="botao-tema"
+                        aria-label="Alternar tema">
+
+                    <!--
+                        O JavaScript altera este ícone
+                        conforme o tema selecionado.
+                    -->
+                    <span id="icone-tema" aria-hidden="true">
+                        🌙
+                    </span>
+
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ==========================================
+         2. CONTEÚDO PRINCIPAL
+         ========================================== -->
+
+    <!-- main agrupa o conteúdo principal do site -->
+    <main>
+
+
+        <!-- ==========================================
+             2.1 APRESENTAÇÃO INICIAL
+             ========================================== -->
+
+        <!--
+            id="inicio" conecta ao menu de navegação.
+            class="hero" conecta ao CSS.
+        -->
+
+ <!-- ==========================================
+     2.1 APRESENTAÇÃO INICIAL
+     ========================================== -->
+
+<section id="inicio" class="hero">
+
+    <!-- ==========================================
+         LADO ESQUERDO - APRESENTAÇÃO
+         ========================================== -->
+
+    <div class="hero-conteudo">
+
+        <!-- Saudação conectada ao sistema de idiomas -->
+
+        <p data-traducao="saudacao">
+            Olá, eu sou Bia, Estudante de Segurança da Informação, explorando tecnologia por meio de projetos, laboratórios e estudos práticos em redes, sistemas, programação e segurança.
+
+
         </p>
-      <p data-i18n="about.p2">
-        Tenho interesse em <strong>cibersegurança, redes, sistemas, dados e desenvolvimento</strong>
-        , e gosto de aprender colocando os
-        conhecimentos em prática através de projetos e laboratórios.
-      </p>
-      <p data-i18n="about.p3">
-        Ao longo da formação, <strong>venho explorando</strong> Linux, Python, SQL, Git, Wireshark e Nmap, além dos fundamentos de redes
-        e segurança da informação.
-      </p>
-      <p>Também tenho experiência profissional na área comercial e administrativa, onde desenvolvi uma visão prática
-        sobre processos, sistemas, organização e necessidades do negócio. Hoje, busco unir essa experiência aos
-        conhecimentos que venho construindo em tecnologia.
-      </p>
-      <div class="stats">
-        <div class="stat"><b>6</b><span>projetos documentados</span> </div>
-        <div class="stat"><b>3</b><span>em andamento</span></div>
-        <div class="stat"><b>3</b><span>projetos acadêmicos</span></div>
-        <div class="stat"><b>4</b><span>áreas de estudo</span></div>
-      </div>
+
+
+        <!-- ==========================================
+             TÍTULO COM EFEITO GLITCH
+             ========================================== -->
+
+        <!--
+            class="glitch" ativa a animação no CSS.
+
+            data-text representa uma cópia do nome
+            utilizada para criar a falha digital.
+
+            Os dois nomes precisam ser iguais.
+        -->
+
+        <h1 class="glitch"
+            data-text="Beatriz Acrizio">Beatriz Acrizio</h1>
+
+
+        <!-- Área de atuação -->
+
+        <h2 data-traducao="profissao">
+            Segurança da Informação | Cibersegurança
+        </h2>
+
+
+        <!-- Botão que direciona aos projetos -->
+
+        <a href="#projetos"
+           class="botao"
+           data-traducao="botao">
+
+            Conheça meus projetos
+
+        </a>
+
     </div>
-  </section>
 
-  <section id="projetos">
-    <div class="wrap">
-      <p class="lab">/* projetos e laboratórios */</p>
-      <h2 class="glitch" data-text="Onde meus estudos viram prática.">Onde meus estudos viram prática.</h2>
-      <p>Projetos e laboratórios desenvolvidos durante minha formação, explorando redes, sistemas, programação, dados e
-        fundamentos de cibersegurança. Cada projeto é uma etapa do aprendizado e uma chance de transformar teoria em
-        prática.</p>
-      <div class="chips" role="group" aria-label="Filtrar projetos">
-        <button class="chip" data-f="all" aria-pressed="true">TODOS</button>
-        <button class="chip" data-f="redes" aria-pressed="false">REDES</button>
-        <button class="chip" data-f="gov" aria-pressed="false">GOVERNANÇA</button>
-        <button class="chip" data-f="forense" aria-pressed="false">FORENSE</button>
-        <button class="chip" data-f="codigo" aria-pressed="false">CÓDIGO</button>
-      </div>
-      <div class="grid">
-        <article class="card" data-c="redes">
-          <div class="t">REDES<i>EM ANDAMENTO</i></div>
-          <h3>Lab 01 · Tráfego com Wireshark</h3>
-          <ul>
-            <li>Análise de pacotes e protocolos.</li>
-            <li>DNS, TCP, UDP, ARP, IP, portas e serviços.</li>
-            <li>TCP Three-Way Handshake (SYN, SYN/ACK, ACK).</li>
-            <li>Evidências e prints das análises.</li>
-          </ul><a href="https://github.com/ACRIZIO0507" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
-        </article>
-        <article class="card" data-c="codigo">
-          <div class="t">CÓDIGO<i>EM CONSTRUÇÃO</i></div>
-          <h3>Portfólio no GitHub</h3>
-          <ul>
-            <li>Estudos, laboratórios e projetos de TI organizados.</li>
-            <li>Documentação, códigos e evidências.</li>
-            <li>Segurança, Redes, Sistemas, Dados e programação.</li>
-          </ul><a href="https://github.com/ACRIZIO0507" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
-        </article>
-        <article class="card" data-c="codigo">
-          <div class="t">CRIPTOGRAFIA<i>EM DESENVOLVIMENTO</i></div>
-          <h3>Criptografia e Descriptografia</h3>
-          <ul>
-            <li>Desenvolvido em Java.</li>
-            <li>Código Cript-Descript-Main.java.</li>
-            <li>Ligado aos estudos de Criptografia e Certificação Digital.</li>
-          </ul><a href="https://github.com/ACRIZIO0507" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
-        </article>
-        <article class="card" data-c="gov">
-          <div class="t">GOVERNANÇA<i>ACADÊMICO</i></div>
-          <h3>SGSI · ISO/IEC 27001</h3>
-          <ul>
-            <li>Análise de riscos, ativos, processos e controles.</li>
-            <li>Conceitos das ISO/IEC 27001 e 27002.</li>
-            <li>Estruturação de um Sistema de Gestão de Segurança da Informação.</li>
-          </ul>
-        </article>
-        <article class="card" data-c="forense">
-          <div class="t">FORENSE<i>ACADÊMICO</i></div>
-          <h3>Auditoria Forense de Sistemas</h3>
-          <ul>
-            <li>Planejamento e execução de auditoria.</li>
-            <li>Coleta e análise de evidências digitais.</li>
-            <li>Cópia não autorizada de informações e análise de registros.</li>
-          </ul>
-        </article>
-        <article class="card" data-c="gov">
-          <div class="t">CONTINUIDADE<i>ACADÊMICO</i></div>
-          <h3>Continuidade e Gestão de Incidentes</h3>
-          <ul>
-            <li>Backup 3-2-1, imutabilidade e testes de restauração.</li>
-            <li>PRI/DRP e continuidade de operações.</li>
-            <li>Riscos de armazenamento e acesso a informações.</li>
-          </ul>
-        </article>
-      </div>
-      <p id="vazio" hidden style="margin-top:20px">Nenhum projeto nessa categoria ainda.</p>
+
+    <!-- ==========================================
+         LADO DIREITO - MASCOTE
+         ========================================== -->
+
+    <!--
+        Container responsável por agrupar a mascote,
+        iluminação, elementos decorativos e sombra.
+    -->
+
+    <div class="mascote-container">
+
+
+        <!-- ==========================================
+             ILUMINAÇÃO NEON
+             ========================================== -->
+
+        <!--
+            Responsável exclusivamente pelo brilho
+            atrás da personagem.
+        -->
+
+        <div class="mascote-brilho"
+             aria-hidden="true">
+        </div>
+
+
+        <!-- ==========================================
+             ELEMENTOS DECORATIVOS
+             ========================================== -->
+
+        <!--
+            Mantemos os elementos separados do brilho
+            para evitar que sejam desfocados.
+        -->
+
+        <div class="mascote-decoracao"
+             aria-hidden="true">
+
+            <!-- Partículas decorativas -->
+
+            <span class="sh s1"></span>
+            <span class="sh s2"></span>
+            <span class="sh s3"></span>
+
+
+            <!-- Ícones relacionados à cibersegurança -->
+
+            <span class="chipf c1">🔐</span>
+            <span class="chipf c2">🔒</span>
+
+        </div>
+
+
+        <!-- ==========================================
+             IMAGEM DA MASCOTE
+             ========================================== -->
+
+        <!--
+            src = localização da imagem.
+            alt = descrição da personagem.
+            class = conexão com o CSS.
+        -->
+
+        <img
+            src="assets/mascote.png"
+            alt="Mascote de Beatriz Acrizio"
+            class="mascote"
+        >
+
+
+        <!-- ==========================================
+             SOMBRA DA MASCOTE
+             ========================================== -->
+
+        <!--
+            A sombra acompanha a animação
+            de flutuação da personagem.
+        -->
+
+        <div class="mascote-sombra"
+             aria-hidden="true">
+        </div>
+
     </div>
-  </section>
 
-  <section id="lab">
-    <div class="wrap">
-      <p class="lab">/* segurança e infraestrutura */</p>
-      <h2 class="glitch" data-text="Entender a tecnologia também é entender como protegê-la.">Entender a tecnologia
-        também é entender como protegê-la.</h2>
-      <p>Meu interesse passa por computação em nuvem, redes e infraestrutura: TCP/IP, DNS, DHCP, VLANs, firewall e VPN.
-        Venho colocando esses conceitos em prática, junto com análise de tráfego e reconhecimento de ativos usando
-        Wireshark e Nmap, em ambientes Linux.</p>
-      <div class="term">
-        <div class="d"><i></i><i></i><i></i></div>
-        <div><span class="p">beatriz@lab:~$</span> whoami</div>
-        <div class="o">estudante de segurança da informação</div>
-        <div><span class="p">beatriz@lab:~$</span> cat foco.txt</div>
-        <div class="o">redes, sistemas, dados e cibersegurança</div>
-        <div><span class="p">beatriz@lab:~$</span> ls ferramentas/</div>
-        <div class="o">linux wireshark nmap git python sql</div>
-        <div><span class="p">beatriz@lab:~$</span> _</div>
-      </div>
-      <div class="two">
-        <div>
-          <h3>FERRAMENTAS E TECNOLOGIAS</h3>
-          <ul class="tags">
-            <li>Linux</li>
-            <li>Wireshark</li>
-            <li>Nmap</li>
-            <li>Git</li>
-            <li>Python</li>
-            <li>SQL</li>
-          </ul>
-        </div>
-        <div>
-          <h3>ÁREAS DE INTERESSE</h3>
-          <ul class="tags">
-            <li>Cibersegurança</li>
-            <li>Redes</li>
-            <li>Segurança de Sistemas</li>
-            <li>Pentest</li>
-            <li>Red Team</li>
-            <li>GRC</li>
-            <li>Cloud Security</li>
-            <li>VLANs</li>
-            <li>Firewall e VPN</li>
-          </ul>
-        </div>
-      </div>
+</section>
+
+        <!-- ==========================================
+             2.2 SOBRE MIM
+             ========================================== -->
+
+        <!-- Conectado ao href="#sobre" do menu -->
+        <section id="sobre">
+
+            <h2>
+                <span data-traducao="tituloSobre">
+                    Sobre mim
+                </span>
+            </h2>
+
+            <!-- Apresentação pessoal -->
+            <p data-traducao="bio">
+
+                    Sou estudante de Segurança da Informação, interessada em
+                    cibersegurança, redes de computadores, infraestrutura e análise
+                    de dados. Venho desenvolvendo meus conhecimentos por meio da graduação,
+                    estudos independentes e laboratórios práticos. Durante minha
+                    formação, tenho explorado conceitos de redes, sistemas
+                    operacionais, programação, bancos de dados, criptografia e
+                    auditoria forense computacional.
+                    Gosto de compreender o funcionamento dos sistemas, analisar
+                    problemas e investigar diferentes possibilidades de solução.
+
+                    Meu objetivo é continuar desenvolvendo minhas habilidades
+                    técnicas e construir experiência profissional nas áreas de
+                    Segurança da Informação, Tecnologia e Dados.
+
+                    Também tenho experiência profissional na área comercial e administrativa, 
+                    onde desenvolvi uma visão prática sobre processos, sistemas, organização e necessidades do negócio. 
+                    Hoje, busco unir essa experiência aos conhecimentos que venho construindo em tecnologia.
+                </p>
+
+        </section>
+
+            <!--2.1 HABILIDADES ---->
+        <section id="habilidades">
+
+    <h2>
+        <span data-traducao="tituloHabilidades"></span>
+    
+    </h2>
+
+    <div class="projetos-grid">
+        <article class="card"><h3 data-traducao="cat1"></h3><p class="lista" data-traducao="lista1"></p></article>
+        <article class="card"><h3 data-traducao="cat2"></h3><p class="lista" data-traducao="lista2"></p></article>
+        <article class="card"><h3 data-traducao="cat3"></h3><p class="lista" data-traducao="lista3"></p></article>
+        <article class="card"><h3 data-traducao="cat4"></h3><p class="lista" data-traducao="lista4"></p></article>
     </div>
-  </section>
+</section>
 
-  <section id="stack">
-    <div class="wrap">
-      <p class="lab">/* stack que uso */</p>
-      <h2 class="glitch" data-text="As tecnologias por trás dos meus projetos.">As tecnologias por trás dos meus
-        projetos.</h2>
-      <div class="two">
-        <div>
-          <h3>LINGUAGENS</h3>
-          <ul class="tags">
-            <li>Python</li>
-            <li>Java</li>
-            <li>SQL</li>
-            <li>Bash</li>
-          </ul>
-        </div>
-        <div>
-          <h3>SISTEMAS</h3>
-          <ul class="tags">
-            <li>Windows</li>
-            <li>Linux</li>
-            <li>Ubuntu</li>
-            <li>Kali Linux</li>
-          </ul>
-        </div>
-        <div>
-          <h3>REDES E SEGURANÇA</h3>
-          <ul class="tags">
-            <li>TCP/IP</li>
-            <li>DNS</li>
-            <li>DHCP</li>
-            <li>VLANs</li>
-            <li>Firewall</li>
-            <li>VPN</li>
-            <li>Wireshark</li>
-            <li>Nmap</li>
-          </ul>
-        </div>
-        <div>
-          <h3>BANCO DE DADOS</h3>
-          <ul class="tags">
-            <li>MySQL</li>
-            <li>PostgreSQL</li>
-          </ul>
-        </div>
-        <div>
-          <h3>FERRAMENTAS</h3>
-          <ul class="tags">
-            <li>Git</li>
-            <li>GitHub</li>
-            <li>DBeaver</li>
-          </ul>
-        </div>
-      </div>
+ <!--TRAJETORIA MINHA-->
+
+<section id="trajetoria">
+    <h2>
+        <span data-traducao="tituloTrajetoria"></span>
+    </h2>
+
+    <div class="projetos-grid">
+
+        <article class="card"><h3 data-traducao="etapa1"></h3><p data-traducao="texto1"></p></article>
+        <article class="card"><h3 data-traducao="etapa2"></h3><p data-traducao="texto2"></p></article>
+        <article class="card"><h3 data-traducao="etapa3"></h3><p data-traducao="texto3"></p></article>
     </div>
-  </section>
+</section>
 
-  <section id="jornada">
-    <div class="wrap">
-      <p class="lab">/* trajetória */</p>
-      <h2 class="glitch" data-text="Minha jornada até aqui.">Minha jornada até aqui.</h2>
-      <div class="tl">
-        <div><small>2026 — AGORA</small>
-          <h3>Construindo minha trajetória em Segurança da Informação</h3>
-          <p>Cursando Segurança da Informação e desenvolvendo projetos práticos em redes, sistemas, programação, dados e
-            cibersegurança.</p>
-        </div>
-        <div><small>2025 — 2026</small>
-          <h3>Do ambiente profissional para a tecnologia</h3>
-          <p>Experiência comercial e administrativa, com atendimento, sistemas, processos, estoque, e-commerce e rotinas
-            administrativas. Essa vivência me aproximou da tecnologia e da resolução de problemas.</p>
-        </div>
-        <div><small>FORMAÇÃO</small>
-          <h3>Segurança da Informação</h3>
-          <p>Estudando redes, Linux, programação, bancos de dados, criptografia, auditoria, gestão de riscos e normas de
-            segurança da informação.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="contato" class="contact">
-    <div class="wrap">
-      <p class="lab">/* contato */</p>
-      <h2 class="glitch" data-text="Vamos conversar?">Vamos conversar?</h2>
-      <p>Aberto a estágio, vagas júnior e troca de ideias sobre segurança.</p>
-      <span class="ct">✉ Beatrizpereira0506@gmail.com</span>
-      <a class="ct" href="https://github.com/ACRIZIO0507" target="_blank" rel="noopener noreferrer">◐ github.com/ACRIZIO0507</a>
-      <a class="ct" href="https://www.linkedin.com/in/bea-acrizio/" target="_blank" rel="noopener noreferrer">◑ linkedin.com/in/bea-acrizio07
+        <!-- ==========================================
+             2.3 PROJETOS
+             ========================================== -->
 
-</a>
-    </div>
-  </section>
+        <section id="projetos">
 
-  <footer>
-    <div class="wrap">&gt;_ Beatriz · construindo com curiosidade.</div>
-  </footer>
+            <h2>
+                <span data-traducao="tituloProjetos">
+                    Meus projetos
+                </span>
+            </h2>
 
-  <script src="js/main.js"></script>
+            <!--
+                Organiza os projetos em uma grade.
+                Conectado ao .projetos-grid no CSS.
+            -->
+
+            <div class="projetos-grid">
+
+
+                <!-- ========== PROJETO 01 ========== -->
+
+                <!--
+                    A classe card possui duas funções:
+
+                    CSS → controla a aparência.
+                    JS  → controla a animação de entrada.
+                -->
+
+                <article class="card">
+
+                    <h3 data-traducao="projeto1">
+                        Projeto 01. Análise de Tráfego de Rede — Wireshark
+                    </h3>
+
+                    <p data-traducao="descricao1">
+                        Laboratório prático de captura e análise de tráfego de rede, com identificação de protocolos
+                        como DNS e TCP e observação da comunicação entre dispositivos.
+                    </p>
+
+                    <!-- Substitua # pelo endereço do projeto -->
+                    <a href="#" data-traducao="verProjeto">
+                        Ver projeto →
+                    </a>
+
+                </article>
+
+
+                <!-- ========== PROJETO 02 ========== -->
+
+                <article class="card">
+
+                    <h3 data-traducao="projeto2">
+                        Projeto 02. Estudos de Criptografia e Certificação Digital
+                    </h3>
+
+                    <p data-traducao="descricao2">
+                        Estudos acadêmicos sobre algoritmos criptográficos,
+                        métodos de cifragem e conceitos de certificação digital, incluindo DES, 3DES, IDEA, RC2 e RC4
+                    </p>
+
+                    <a href="#" data-traducao="verProjeto">
+                        Ver projeto →
+                    </a>
+
+                </article>
+
+
+                <!-- ========== PROJETO 03 ========== -->
+
+                <article class="card">
+
+                    <h3 data-traducao="projeto3">
+                        Projeto 03
+                    </h3>
+
+                    <p data-traducao="descricao3">
+                        Descrição do terceiro projeto.
+                    </p>
+
+                    <a href="#" data-traducao="verProjeto">
+                        Ver projeto →
+                    </a>
+
+                </article>
+
+
+                <!--
+                    Para adicionar novos projetos, copie um
+                    bloco completo de article e crie as novas
+                    traduções correspondentes no JavaScript.
+                -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             2.4 CONTATO
+             ========================================== -->
+
+        <section id="contato">
+
+            <h2>
+                <span data-traducao="tituloContato">
+                    Entre em contato
+                </span>
+            </h2>
+
+            <p>
+                Estou aberta a oportunidades de estágio e experiências
+                profissionais nas áreas de Tecnologia da Informação,
+                Segurança da Informação e Dados.
+                
+                Entre em contato comigo pelos canais abaixo.
+            </p>
+
+            <!--
+                mailto abre o aplicativo de e-mail.
+                Substitua pelo seu endereço verdadeiro.
+            -->
+
+            <a href="mailto:
+            beatrizpereira0506@gmail.com"
+               class="botao"
+               data-traducao="email">
+
+                Enviar e-mail
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         3. RODAPÉ
+         ========================================== -->
+
+    <footer>
+
+        <!--
+            O JavaScript encontra o id="ano"
+            e insere o ano atual automaticamente.
+        -->
+
+        <p>© <span id="ano"></span> Bea_Acrizio</p>
+
+    </footer>
+
+
+    <!-- ==========================================
+         4. CONEXÃO COM O JAVASCRIPT
+         ========================================== -->
+
+    <!--
+        Importa o arquivo responsável pelas funções do site.
+
+        Fica no final para garantir que os elementos HTML
+        já tenham sido carregados.
+    -->
+
+    <script src="script.js"></script>
+
 </body>
 
 </html>

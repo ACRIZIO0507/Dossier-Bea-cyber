@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner-readme.png" width="100%" alt="Bea Acrizio | Information Technology">
+</p>
+
 # 👩🏻‍💻 BEA ACRIZIO
 
 ### Information Technology | Data Analysis | Information Security

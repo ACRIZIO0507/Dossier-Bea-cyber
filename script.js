@@ -142,7 +142,7 @@ const traducoes = {
 
     "pt-BR": {
 
-        titulo: "Meu Portfólio",
+        titulo: "Beatriz Acrizio | TI & Cyber",
 
         // Menu
         inicio: "Início",
@@ -221,7 +221,7 @@ texto3: "Estou no quarto semestre, aprofundando teoria e prática em segurança,
 
     "en": {
 
-        titulo: "My Portfolio",
+        titulo:  "Beatriz Acrizio | TI & Cyber",
 
         // Menu
         inicio: "Home",
@@ -278,7 +278,7 @@ I also have professional experience in sales and administration, where I develop
 
     "es": {
 
-        titulo: "Mi Portafolio",
+        titulo:  "Beatriz Acrizio | TI & Cyber",
 
         // Menu
         inicio: "Inicio",
